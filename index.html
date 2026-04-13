@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bacain Kamu — Upload atau paste teks novel dan biarkan web membacakannya untukmu. Text-to-Speech Novel Reader dengan fitur bookmark, night mode, dan pengaturan suara.">
+  <title>Bacain Kamu — Novel Reader TTS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="ambient-bg">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header id="app-header">
+    <div class="header-content">
+      <div class="logo-group" id="logo-group">
+        <div class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M4 6C4 4.89543 4.89543 4 6 4H20C21.1046 4 22 4.89543 22 6V26C22 27.1046 21.1046 28 20 28H6C4.89543 28 4 27.1046 4 26V6Z" fill="url(#bookGrad)" opacity="0.9"/>
+            <path d="M10 6C10 4.89543 10.8954 4 12 4H26C27.1046 4 28 4.89543 28 6V26C28 27.1046 27.1046 28 26 28H12C10.8954 28 10 27.1046 10 26V6Z" fill="url(#bookGrad2)" opacity="0.7"/>
+            <path d="M16 8V24M12 12H20M12 16H18" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+            <defs>
+              <linearGradient id="bookGrad" x1="4" y1="4" x2="22" y2="28">
+                <stop stop-color="#8B5CF6"/>
+                <stop offset="1" stop-color="#6D28D9"/>
+              </linearGradient>
+              <linearGradient id="bookGrad2" x1="10" y1="4" x2="28" y2="28">
+                <stop stop-color="#A78BFA"/>
+                <stop offset="1" stop-color="#7C3AED"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>Bacain Kamu</h1>
+          <span class="logo-tagline">Novel Reader</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn" id="btn-library" title="Library">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Library</span>
+        </button>
+        <button class="nav-btn" id="btn-bookmarks" title="Bookmarks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Bookmarks</span>
+        </button>
+        <button class="nav-btn" id="btn-favs" title="Kalimat Favorit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span>Favorit</span>
+        </button>
+        <button class="nav-btn" id="btn-stats" title="Statistik Membaca">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 20V10M12 20V4M6 20v-6"/>
+          </svg>
+          <span>Stats</span>
+        </button>
+        <button class="nav-btn icon-only" id="btn-theme-toggle" title="Toggle Theme">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    
+    <!-- Landing / Input View -->
+    <section class="view active" id="view-landing">
+      <div class="landing-hero">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Text-to-Speech Novel Reader
+        </div>
+        <h2 class="hero-title">
+          Biarkan kami <span class="gradient-text">bacain</span><br>novel favoritmu
+        </h2>
+        <p class="hero-subtitle">
+          Upload atau paste teks novel, dan dengarkan setiap kata dibacakan untukmu. 
+          Atur kecepatan, bookmark posisi, dan nikmati bacaan kapan saja.
+        </p>
+      </div>
+
+      <div class="input-area">
+        <!-- Tab Selector -->
+        <div class="input-tabs">
+          <button class="tab-btn active" data-tab="paste" id="tab-paste">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+            </svg>
+            Paste Teks
+          </button>
+          <button class="tab-btn" data-tab="upload" id="tab-upload">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Upload File
+          </button>
+        </div>
+
+        <!-- Paste Tab Content -->
+        <div class="tab-content active" id="content-paste">
+          <div class="textarea-wrapper">
+            <textarea id="text-input" placeholder="Paste teks novel kamu di sini..." rows="10"></textarea>
+            <div class="textarea-footer">
+              <span class="char-count" id="char-count">0 karakter</span>
+              <button class="btn-clear" id="btn-clear-text" title="Clear">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="input-meta">
+            <input type="text" id="input-title" placeholder="Judul novel / chapter (opsional)" class="meta-input">
+          </div>
+        </div>
+
+        <!-- Upload Tab Content -->
+        <div class="tab-content" id="content-upload">
+          <div class="upload-zone" id="upload-zone">
+            <div class="upload-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="upload-text">Drag & drop file di sini</p>
+            <p class="upload-subtext">atau klik untuk browse</p>
+            <p class="upload-formats">Mendukung .txt, .md, .epub</p>
+            <input type="file" id="file-input" accept=".txt,.md,.epub,.text" hidden>
+          </div>
+          <div class="file-info hidden" id="file-info">
+            <div class="file-icon">📄</div>
+            <div class="file-details">
+              <span class="file-name" id="file-name"></span>
+              <span class="file-size" id="file-size"></span>
+            </div>
+            <button class="btn-remove-file" id="btn-remove-file" title="Remove file">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <button class="btn-primary" id="btn-start-reading">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Mulai Bacain
+        </button>
+      </div>
+
+      <!-- Recent Library -->
+      <div class="recent-section" id="recent-section">
+        <h3 class="section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Terakhir Dibaca
+        </h3>
+        <div class="recent-grid" id="recent-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Reader View -->
+    <section class="view" id="view-reader">
+      <div class="reader-topbar">
+        <button class="btn-back" id="btn-back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+          Kembali
+        </button>
+        <div class="reader-title-bar">
+          <h3 class="reader-title" id="reader-title">Novel</h3>
+        </div>
+        <div class="reader-actions">
+          <button class="action-btn" id="btn-ambient" title="Ambient Sound">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+            </svg>
+          </button>
+          <button class="action-btn" id="btn-font-settings" title="Pengaturan Font">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>
+            </svg>
+          </button>
+          <button class="action-btn" id="btn-add-bookmark" title="Tambah Bookmark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ambient Sound Panel -->
+      <div class="ambient-panel hidden" id="ambient-panel">
+        <div class="ambient-panel-header">
+          <span>🎵 Ambient Sound</span>
+          <div class="ambient-volume-wrap">
+            <span>🔊</span>
+            <input type="range" id="ambient-volume" min="0" max="0.6" value="0.3" step="0.05" class="ambient-volume-slider">
+          </div>
+        </div>
+        <div class="ambient-grid" id="ambient-grid">
+          <button class="ambience-btn" data-ambience="rain"><span class="ambience-icon">🌧️</span><span>Hujan</span></button>
+          <button class="ambience-btn" data-ambience="forest"><span class="ambience-icon">🌿</span><span>Hutan</span></button>
+          <button class="ambience-btn" data-ambience="cafe"><span class="ambience-icon">☕</span><span>Kafe</span></button>
+          <button class="ambience-btn" data-ambience="fireplace"><span class="ambience-icon">🔥</span><span>Api</span></button>
+          <button class="ambience-btn" data-ambience="ocean"><span class="ambience-icon">🌊</span><span>Laut</span></button>
+          <button class="ambience-btn" data-ambience="night"><span class="ambience-icon">🌙</span><span>Malam</span></button>
+        </div>
+      </div>
+
+      <!-- Font Settings Panel -->
+      <div class="font-settings-panel hidden" id="font-settings-panel">
+        <div class="setting-row">
+          <label>Ukuran Font</label>
+          <div class="setting-control">
+            <button class="adj-btn" id="btn-font-decrease">A-</button>
+            <span id="font-size-display">18px</span>
+            <button class="adj-btn" id="btn-font-increase">A+</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>Lebar Teks</label>
+          <div class="setting-control">
+            <input type="range" id="text-width-slider" min="500" max="900" value="700" step="50">
+            <span id="text-width-display">700px</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>Jarak Baris</label>
+          <div class="setting-control">
+            <input type="range" id="line-height-slider" min="1.4" max="2.4" value="1.8" step="0.1">
+            <span id="line-height-display">1.8</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reader Content -->
+      <div class="reader-body" id="reader-body">
+        <div class="reader-text" id="reader-text">
+          <!-- Text content rendered here with sentence spans -->
+        </div>
+        <div class="reader-progress">
+          <div class="progress-label">
+            <span id="progress-percent">0%</span>
+            <span id="progress-words">0 / 0 kata</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Library Modal -->
+    <div class="modal-overlay hidden" id="modal-library">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>📚 Library</h3>
+          <button class="modal-close" id="close-library">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="library-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Bookmarks Modal -->
+    <div class="modal-overlay hidden" id="modal-bookmarks">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>🔖 Bookmarks</h3>
+          <button class="modal-close" id="close-bookmarks">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="bookmarks-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Modal -->
+    <div class="modal-overlay hidden" id="stats-panel">
+      <div class="modal-content stats-modal-content">
+        <div class="modal-header">
+          <h3>📊 Statistik Membaca</h3>
+          <button class="modal-close" id="close-stats">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="stats-content">
+          <!-- Populated by effects.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div class="modal-overlay hidden" id="favs-panel">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>💜 Kalimat Favorit</h3>
+          <button class="modal-close" id="close-favs">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="favs-content">
+          <!-- Populated by effects.js -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Audio Player Bar (Fixed Bottom) -->
+  <div class="player-bar hidden" id="player-bar">
+    <div class="player-progress-track" id="player-progress-track">
+      <div class="player-progress-fill" id="player-progress-fill"></div>
+      <input type="range" class="player-progress-input" id="player-progress-input" min="0" max="100" value="0" step="0.1">
+    </div>
+    <div class="player-content">
+      <div class="player-info">
+        <div class="player-waveform" id="player-waveform">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="player-text-info">
+          <span class="player-now-reading" id="player-now-reading">Siap membaca...</span>
+          <span class="player-sentence-preview" id="player-sentence-preview"></span>
+        </div>
+        <div class="reading-timer-badge" id="reading-timer-wrap" title="Waktu membaca">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span id="reading-timer">00:00</span>
+        </div>
+      </div>
+      <div class="player-controls">
+        <button class="player-btn" id="btn-prev-sentence" title="Kalimat Sebelumnya">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>
+          </svg>
+        </button>
+        <button class="player-btn play-btn" id="btn-play-pause" title="Play/Pause">
+          <svg class="icon-play" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <svg class="icon-pause hidden" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+          </svg>
+        </button>
+        <button class="player-btn" id="btn-next-sentence" title="Kalimat Selanjutnya">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+          </svg>
+        </button>
+        <button class="player-btn" id="btn-stop" title="Stop">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="6" width="12" height="12" rx="2"/>
+          </svg>
+        </button>
+      </div>
+      <div class="player-extras">
+        <div class="speed-control">
+          <button class="speed-btn" id="btn-speed" title="Kecepatan">
+            <span id="speed-display">1.0x</span>
+          </button>
+          <div class="speed-dropdown hidden" id="speed-dropdown">
+            <button class="speed-option" data-speed="0.5">0.5x</button>
+            <button class="speed-option" data-speed="0.75">0.75x</button>
+            <button class="speed-option active" data-speed="1">1.0x</button>
+            <button class="speed-option" data-speed="1.25">1.25x</button>
+            <button class="speed-option" data-speed="1.5">1.5x</button>
+            <button class="speed-option" data-speed="2">2.0x</button>
+          </div>
+        </div>
+        <div class="volume-control">
+          <button class="player-btn" id="btn-volume" title="Volume">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+          </button>
+          <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" value="1" step="0.05">
+        </div>
+        <div class="voice-select-wrap">
+          <select id="voice-select" class="voice-select" title="Pilih Suara">
+            <option value="">Loading voices...</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shortcuts Hint (on reader entry) -->
+  <div class="shortcuts-hint hidden" id="shortcuts-hint">
+    Tekan <kbd>?</kbd> untuk melihat keyboard shortcuts
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="effects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
